@@ -7,6 +7,7 @@ function titleKey(title) {
 const adjustmentSuffix = /(?:\s*[（(](?:observed|observado|observé|observée|congé observé|substitute day|day in lieu|vervangdag|обходен ден|почивен ден|демалыс|يوم تعويضي|مُرحّلة|cuti ganti|补假|休|班|대체 휴일|posunutý|obchodzone|נדחה|παρατηρήθηκε|перенесено|вихідний|выходной|nghỉ bù)[)）]|\s*(?:補假|補休|彈性放假|調整放假))$/iu;
 const adjustmentPrefix = /^(?:วันหยุดชดเชย\s*|ชดเชย\s*|the (?:second )?day following\s+)/iu;
 const traditionalAdjustment = /(?:後第二[日天]|翌日後周日|翌日)(?:補假)?$/u;
+const excludedSimplifiedChineseHolidays = new Set(["建党节", "建军节", "正月初二", "正月初三", "大年初二", "大年初三"]);
 // These labels include dates, election numbers, or regional schedules.
 const recurringLabels = {
   au_en: [
@@ -31,7 +32,7 @@ function splitAdjustment(title, editionId) {
   return { prefix, base: title.slice(prefix.length, title.length - suffix.length), suffix };
 }
 
-export function curateEdition(events, editionId, aliases) {
+export function curateEdition(events, { id: editionId, locale }, aliases) {
   const preferredTitles = new Map();
   for (const year of ["2025", "2026"]) {
     for (const { date, title } of events) {
@@ -71,7 +72,9 @@ export function curateEdition(events, editionId, aliases) {
 
   const seen = new Set();
   return normalized.filter((event) => {
-    if (!event.workday && yearsByHoliday.get(holidayKey(event.title)).size < 3) return false;
+    const key = holidayKey(event.title);
+    if (locale === "zh-Hans" && excludedSimplifiedChineseHolidays.has(key)) return false;
+    if (!event.workday && yearsByHoliday.get(key).size < 3) return false;
     const entry = JSON.stringify(event);
     if (seen.has(entry)) return false;
     seen.add(entry);

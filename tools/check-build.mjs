@@ -41,8 +41,15 @@ const mainland = editions.get("cn_zh");
 assert.ok(mainland.events.some(({ date, title }) => date === "2010-06-01" && title === "儿童节"));
 assert.ok(mainland.events.some(({ date, title }) => date === "2026-06-01" && title === "儿童节"));
 assert.ok(mainland.events.some(({ date, workday }) => date === "2026-01-04" && workday));
+assert.ok(mainland.events.some(({ date, lastDate, title }) => date === "2026-02-15" && lastDate === "2026-02-23" && title === "春节（休）"));
 for (const events of [mainland.events, mainland.merged]) {
   assert.ok(!events.some(({ title }) => ["消费者权益日", "国际儿童节"].includes(title)));
+}
+for (const { id, locale, events, merged } of site.calendars) {
+  if (locale !== "zh-Hans") continue;
+  for (const { title } of [...events, ...merged]) {
+    assert.doesNotMatch(title, /建党节|中国共产党诞辰|建军节|(?:正月|大年)初[二三]|农历新年翌日|春节翌日/u, id);
+  }
 }
 
 const taiwan = editions.get("tw_zh");

@@ -21,7 +21,7 @@ export default async function () {
     const archive = history.editions[edition.id];
     const live = current.editions[edition.id];
     const sourceEvents = [...Object.values(archive?.years ?? {}), ...Object.values(live?.years ?? {})].flat();
-    const events = curateEdition(sourceEvents, edition.id, aliases[edition.id] ?? {});
+    const events = curateEdition(sourceEvents, edition, aliases[edition.id] ?? {});
     if (!events.length) throw new Error(`Empty edition ${edition.id}`);
     const years = [...new Set(events.flatMap(({date, lastDate = date}) => {
       const first = Number(date.slice(0, 4));
