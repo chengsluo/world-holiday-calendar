@@ -36,7 +36,9 @@ export default async function () {
   });
 
   const locales = [...new Set(editions.map(({ locale }) => locale))].sort();
-  const languages = [...new Set(editions.flatMap(({ language, locale }) => [language, locale]))].sort();
+  const languages = [...new Set(editions.flatMap(({ language, locale }) => [language, locale]))]
+    .filter((language) => language !== "zh")
+    .sort();
   const notices = {
     sources: "https://github.com/chengsluo/world-holiday-calendar/blob/main/data/SOURCES.md",
     vacanza: base + "legal/LICENSE-vacanza.txt",

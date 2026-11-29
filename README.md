@@ -100,7 +100,7 @@ npm run check
 
 ## JSON downloads over HTTPS
 
-GitHub Pages serves static JSON. Each language file groups calendar editions by ISO country or region code and includes all available years for those editions. Separate Simplified and Traditional Chinese downloads are available, and `zh.json` includes both. Brazilian and European Portuguese downloads use `pt-br.json` and `pt-pt.json`, respectively.
+GitHub Pages serves static JSON. Each language file groups calendar editions by ISO country or region code and includes all available years for those editions. Simplified and Traditional Chinese downloads use `zh-hans.json` and `zh-hant.json`, respectively. Brazilian and European Portuguese downloads use `pt-br.json` and `pt-pt.json`, respectively.
 
 | Purpose | Site-relative path |
 | --- | --- |

@@ -100,7 +100,7 @@ npm run check
 
 ## HTTPS JSON 下载
 
-部署后，数据由 GitHub Pages 以静态 JSON 提供。每个语言文件按 ISO 国家及地区代码归档，包含该语言所有已收录的日历版本和年份。简体和繁体中文可单独下载，`zh.json` 同时收录两者。巴西葡语和葡萄牙葡语分别使用 `pt-br.json` 和 `pt-pt.json`。
+部署后，数据由 GitHub Pages 以静态 JSON 提供。每个语言文件按 ISO 国家及地区代码归档，包含该语言所有已收录的日历版本和年份。简体和繁体中文分别使用 `zh-hans.json` 和 `zh-hant.json`。巴西葡语和葡萄牙葡语分别使用 `pt-br.json` 和 `pt-pt.json`。
 
 | 用途 | 站点相对路径 |
 | --- | --- |
